@@ -22,7 +22,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 from xml.etree import ElementTree
 
-HELPER_SHA256 = "3eb290166e00d248040ba3a880bb3a19e7d6d042990d8b21c77b8d3a7be9a97d"
+HELPER_SHA256 = "acf3a1e831682b6b1a9bbe3308c75e8a22af4a7c52029d4554b65efaf45e3444"
 PARAMETERS_SHA256 = "abc4dabbb847c639b89d43a3a5356a5f8a474c40b9f6e2b6609b555978c5b255"
 ARCHIVE_SHA256 = "815978cef3f02522c9cbb6d77b354aa3071a6c9808b0ce5954e337baf44e9329"
 ARCHIVE_BYTES = 688873467
@@ -63,7 +63,7 @@ def verify_volume(h, path, context, parameters, evidence):
     data = context["image_data"]
     h.require(
         context["artifact"]["all_values_equal"] is True
-        and context["runtime"] == {"adapter": "0.1.0", "core": "0.20.41", "server": "0.20.41"},
+        and context["runtime"] == {"adapter": "0.1.0", "core": "0.22.2", "server": "0.22.2"},
         "Native readback/runtime provenance differs",
     )
     h.require(

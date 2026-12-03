@@ -22,7 +22,7 @@ mkdir -p artifacts
 .venv/bin/dcc-mcp-paraview --workspace "$PWD/artifacts" --pvpython /path/to/pvpython
 ```
 
-Core and server 0.20.41 are the exact candidate dependency pins; the adapter rejects mismatches. This upgrade requires fresh Linux native and MCP transport acceptance. Core/server 0.20.39 evidence remains historical. The official CLI 0.20.41 can be installed into the separate operator environment when needed; it is not an adapter dependency. A workspace must exist before startup. The printed endpoint is a readiness claim only after the child handshake and Core listener have started. `--port 0` preserves OS assignment. Use a dedicated writable environment and test artifact directory. Tests isolate Core registry/config/data/cache state and set DCC_MCP_DISABLE_DEFAULT_SKILL_PATHS=1; avoid changing global environment or user directories.
+Core and server 0.22.2 are the exact candidate dependency pins; the adapter rejects mismatches. This upgrade requires fresh Linux native and MCP transport acceptance. Core/server 0.20.39 evidence remains historical. The official CLI 0.20.41 can be installed into the separate operator environment when needed; it is not an adapter dependency. A workspace must exist before startup. The printed endpoint is a readiness claim only after the child handshake and Core listener have started. `--port 0` preserves OS assignment. Use a dedicated writable environment and test artifact directory. Tests isolate Core registry/config/data/cache state and set DCC_MCP_DISABLE_DEFAULT_SKILL_PATHS=1; avoid changing global environment or user directories.
 
 ## Verify and status
 
@@ -30,7 +30,7 @@ Discover/load `paraview-pipeline`, then call `get_adapter_info` and `inspect_pip
 
 ## Upgrade and rollback
 
-Stop the adapter first; export any wanted data/state before stopping. Install a new package into a separate environment, repeat the smoke in a fresh workspace, then switch your MCP endpoint configuration. If validation fails, stop the new process and reuse the previous environment. This manual separation preserves the previous environment; automated install replacement rollback is not implemented. For the 0.20.41 candidate, retain the exact 0.20.39 source/environment described in [the upgrade record](docs/RUNTIME_UPGRADE_0_20_41.md).
+Stop the adapter first; export any wanted data/state before stopping. Install a new package into a separate environment, repeat the smoke in a fresh workspace, then switch your MCP endpoint configuration. If validation fails, stop the new process and reuse the previous environment. This manual separation preserves the previous environment; automated install replacement rollback is not implemented. For the 0.22.2 candidate, retain the previous 0.20.41 source/environment documented in [the upgrade record](docs/RUNTIME_UPGRADE_0_20_41.md).
 
 ## Uninstall
 
