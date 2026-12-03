@@ -28,7 +28,7 @@ render_preview requires a working DISPLAY. The adapter returns render_unavailabl
 For scalar volumes, open a single-file VTI and inspect point_arrays; contour takes a scalar and at most eight values. render_preview accepts scalar, fixed color_range, a named preset, camera_position, camera_target and background; its view remains in subsequent native saved states.
 
 
-The candidate runtime is Linux with ParaView 5.13.2 and exact Core/server 0.20.41 pins. Startup rejects other host/Core versions before admitting work. Use Python 3.10–3.12 for the sidecar. Historical native acceptance used Core/server 0.20.39 and Python 3.12.14; this upgrade has not inherited it. `get_adapter_info` labels the current profile as an upgrade candidate with `native_qualified=false`.
+The candidate runtime is Linux with ParaView 5.13.2 and exact Core/server 0.22.2 pins. Startup rejects other host/Core versions before admitting work. Use Python 3.10–3.12 for the sidecar. Historical native acceptance used Core/server 0.20.39 and Python 3.12.14; this upgrade has not inherited it. `get_adapter_info` labels the current profile as an upgrade candidate with `native_qualified=false`.
 
 All symlink path components, including aliases within the workspace and dangling links, are rejected. Camera position and target must differ; color_range requires scalar. PNG success includes native image decoding, nonflat pixel ranges, camera/background/representation readback and scalar transfer-function readback. A present DISPLAY alone is not successful rendering evidence.
 
