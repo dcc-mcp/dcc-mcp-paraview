@@ -87,14 +87,14 @@ jobs:
           python -m pip install build
           python -m build --wheel --outdir "$RUNNER_TEMP/coarse-wheel"
           python -m pip download --only-binary=:all: --no-deps \
-            dcc-mcp-core==0.20.41 dcc-mcp-server==0.20.41 -d "$RUNNER_TEMP/coarse-core"
+            dcc-mcp-core==0.22.2 dcc-mcp-server==0.22.2 -d "$RUNNER_TEMP/coarse-core"
           cd "$RUNNER_TEMP/coarse-core"
           python - <<'PY'
           import hashlib
           from pathlib import Path
           expected = {
-              "dcc_mcp_core": "2d0ffc7f7ac5e14ac1644c017130bfab2b07575eec8bc103a25475da28dccbd3",
-              "dcc_mcp_server": "7a3db4e233caa2cb4562ed2ebb31ca8090163ae45ec855e73ad22f1c7a28a53f",
+              "dcc_mcp_core": "02b398f4db8c949229d54bbd84642ec1a1d2a03d5932f38395f9da0aa64b6d98",
+              "dcc_mcp_server": "81a1e5dbd21a63b244d342be9d42b7e3edff9b254e944578f19715c2d2528a67",
           }
           wheels = list(Path(".").glob("*.whl"))
           assert len(wheels) == 2

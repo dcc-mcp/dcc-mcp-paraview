@@ -15,10 +15,10 @@ The camera and color controls come from the retained historical SectionY trace
   froze its size and SHA256 in `paraview-5.13.2-hosted-runtime.json`.
 - The official legacy MD5 checksum is a consistency check. The first-computed
   SHA256 is a reproducibility binding, not an independent publisher signature.
-- Sidecar Python 3.12.14, Core/server 0.20.41 and MCP SDK 1.30.0.
+- Sidecar Python 3.12.14, Core/server 0.22.2 and MCP SDK 1.30.0.
 - The candidate wheel's actual hash and current workflow commit are recorded.
   Its 27 runtime package files must match source commit
-  `9100157ebc60bc30e8f49fce0ce887058377059e`. Later fixture/CI commits are not
+  `f5a818c374f1f893d1462e73177f52c174cdc6a4`. Later fixture/CI commits are not
   misrepresented as the commit run in the earlier local qualification.
 - This new native lane is **not** the previously qualified distro Python 3.13
   runtime. Actual owned executable and loaded Python library paths are checked.

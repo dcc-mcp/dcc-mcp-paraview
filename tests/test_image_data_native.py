@@ -113,7 +113,7 @@ def test_real_http_image_data_discovery_job_and_runtime(tmp_path):
 
     from dcc_mcp_paraview.server import ParaViewMcpServer
 
-    assert version("dcc-mcp-core") == version("dcc-mcp-server") == "0.20.41"
+    assert version("dcc-mcp-core") == version("dcc-mcp-server") == "0.22.2"
     assert version("mcp") == "1.30.0"
     server = ParaViewMcpServer(
         workspace=tmp_path,
@@ -142,7 +142,7 @@ def test_real_http_image_data_discovery_job_and_runtime(tmp_path):
             assert any(tool.name == "create_image_data" for tool in tools)
             result = await call(client, "create_image_data", small_parameters())
             assert result["success"] is True
-            assert result["context"]["runtime"] == {"adapter": "0.1.0", "core": "0.20.41", "server": "0.20.41"}
+            assert result["context"]["runtime"] == {"adapter": "0.1.0", "core": "0.22.2", "server": "0.22.2"}
             assert result["context"]["image_data"]["host_version"] == "5.13.2"
             assert result["context"]["artifact"]["all_values_equal"] is True
 
