@@ -34,6 +34,7 @@ On the historically tested Core 0.20.39, `tools/list` exposes short names such a
 |---|---|
 | `get_adapter_info` | Pure host-independent limits and formats |
 | `inspect_pipeline` | Source geometry, point arrays and exact host-thread identity |
+| `create_image_data` | Create bounded image data from restricted coordinate expressions and publish a VTI |
 | `create_sphere`, `edit_sphere` | Bounded sphere parameters, verified after writes |
 | `clip_plane` | Native plane clip of an existing input |
 | `slice_plane` | Bounded true polygonal section of an existing input |
