@@ -5,16 +5,48 @@ A typed MCP adapter for a persistent, isolated ParaView pipeline. It creates and
 
 **Status:** local Core/server 0.22.2 upgrade candidate; native requalification is pending. Historical Linux acceptance used ParaView 5.13.2, Core/server 0.20.39, Python 3.12.14 and official MCP SDK 1.30.0. Those results do not qualify this upgrade. No published release is claimed. Existing ParaView GUI sessions are untouched.
 
-## Start
+## Install and enable
 
-Install ParaView from its official distribution or your supported system package source. Keep its `pvpython` interpreter separate from the adapter's Python environment.
+Install or update the official `dccmcp` CLI first. It is the standard control
+plane for DCC-MCP adapters and skills; `dcc-mcp-cli` remains the compatibility
+executable for existing automation. Do not use a hand-written gateway
+configuration as the primary installation path.
+
+Linux and macOS:
+
+```sh
+curl -fL https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.sh -o install-cli.sh
+cat install-cli.sh
+sh ./install-cli.sh
+```
+
+Windows PowerShell:
+
+```powershell
+Invoke-WebRequest https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.ps1 -OutFile .\install-cli.ps1
+Get-Content -Raw .\install-cli.ps1
+& .\install-cli.ps1
+```
+
+Install ParaView from its official distribution or your supported system package source. Keep its `pvpython` interpreter separate from the adapter's Python environment. This adapter is an unreleased Linux-only candidate; the CLI catalog cannot yet install it automatically. Use the official CLI to inspect and control a started adapter instance:
 
 ```sh
 python -m venv .venv
 .venv/bin/python -m pip install -e '.[dev]'
 mkdir -p artifacts
 .venv/bin/dcc-mcp-paraview --workspace "$PWD/artifacts" --pvpython /path/to/pvpython
+dccmcp doctor
+dccmcp list
+dccmcp search --dcc-type paraview --query "inspect pipeline"
 ```
+
+Use `dccmcp mcp initialize --url <mcp_url>` with the endpoint printed at
+startup for a direct client session; `dccmcp mcp` also exposes `tools list`
+and `tools call` for the same endpoint. The adapter-specific entry point above
+starts the owned `pvpython` process and is the supported host-side launch step
+until catalog installation lands. `pip install .` and the manual runbook in
+[install.md](install.md) remain host-side repair and qualification paths, not
+the standard CLI installation flow.
 
 The process prints its direct loopback `mcp_url` and registry `instance_id`. The default port is ephemeral; use `--port` or `DCC_MCP_PARAVIEW_PORT` when a fixed direct endpoint is needed. `DCC_MCP_PARAVIEW_EXECUTABLE` also selects `pvpython`. Ctrl+C shuts down the endpoint, registry entry, pump and owned host process group. Startup enforces the candidate Core/server 0.20.41 pins and ParaView 5.13.2 host gate. The Linux-only product gate is unchanged. Native pipeline, real HTTP lifecycle/cancellation and display-backed render acceptance must be repeated on this runtime before qualification. See [the upgrade record](docs/RUNTIME_UPGRADE_0_20_41.md).
 
