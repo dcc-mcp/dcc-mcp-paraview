@@ -87,7 +87,7 @@ jobs:
           python -m pip install build
           python -m build --wheel --outdir "$RUNNER_TEMP/coarse-wheel"
           python -m pip download --only-binary=:all: --no-deps \
-            dcc-mcp-core==0.20.41 dcc-mcp-server==0.20.41 -d "$RUNNER_TEMP/coarse-core"
+            dcc-mcp-core==0.22.2 dcc-mcp-server==0.22.2 -d "$RUNNER_TEMP/coarse-core"
           cd "$RUNNER_TEMP/coarse-core"
           python - <<'PY'
           import hashlib
