@@ -28,13 +28,18 @@ Get-Content -Raw .\install-cli.ps1
 & .\install-cli.ps1
 ```
 
-Install ParaView from its official distribution or your supported system package source. Keep its `pvpython` interpreter separate from the adapter's Python environment. This adapter is an unreleased Linux-only candidate; the CLI catalog cannot yet install it automatically. Use the official CLI to inspect and control a started adapter instance:
+Install ParaView from its official distribution or your supported system package source. Keep its `pvpython` interpreter separate from the adapter's Python environment. This adapter is an unreleased Linux-only candidate; the CLI catalog cannot yet install it automatically. Start the adapter in the first terminal (it runs in the foreground until interrupted):
 
 ```sh
 python -m venv .venv
 .venv/bin/python -m pip install -e '.[dev]'
 mkdir -p artifacts
 .venv/bin/dcc-mcp-paraview --workspace "$PWD/artifacts" --pvpython /path/to/pvpython
+```
+
+Leave that terminal running; stopping the adapter terminates the process and removes its `mcp_url` endpoint and registry entry. Open a second terminal to inspect and control the running instance with the official CLI:
+
+```sh
 dccmcp doctor
 dccmcp list
 dccmcp search --dcc-type paraview --query "inspect pipeline"
