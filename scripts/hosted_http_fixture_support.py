@@ -26,13 +26,13 @@ FROZEN_PACKAGE_COMMIT = "9100157ebc60bc30e8f49fce0ce887058377059e"
 PACKAGE_MANIFEST = {
     "__init__.py": "cb6a9cbc87c6785d940a6af708cd2696105754332fbf9f12c818d252c9925724",
     "bridge.py": "343565fe4e3ad9c63c80f5e13414477087005a3816e960729dd0d0e62cc7fc50",
-    "cli.py": "0a96a5dda8ef304bb3d500656e7686098faf91abada0ff570c48e6f9bdf26826",
-    "compatibility.py": "fd435853b0e7472d40508f9efc97431469e3214e83e0b5085dd4809c5bf2ce72",
+    "cli.py": "2594c66e26d33c09cdaf09c4eaffdd24504d98b850e5c8086b94818e4b518a6c",
+    "compatibility.py": "5284ae7ce1260a90a286b7058cb88e7f6f3c56b147d59a727f98a953ef4bc587",
     "contracts.py": "f77b29809d9433bbc0149dd030ef9980caa6e726b22721d5bfbe3cffbbae913f",
     "host_driver.py": "27c0d32d80308a20914c20cc6144d8afbb0f698e8970c8aa74c686ed016cd1fc",
     "image_data.py": "c19f8babcdf03a4b145bf7e431f355f3a79003d92e138f11ae57eff826dc566c",
     "image_files.py": "3880b590f19bc07ccf64d476c66149975aa4be627aa9dc1258f93e2f15f377bb",
-    "server.py": "9a8afebddfecb60dbdef3d1aa93e2929bdaed329b619ab9d30184e4902868868",
+    "server.py": "11c5773669c1439a728ae4130e9168a42519c15b8c20ed43305de0a7a0f178cb",
     "skills/paraview-pipeline/SKILL.md": "68309d708fa6df5300187704328c538dd0265905985e992d887d8451840bd48a",
     "skills/paraview-pipeline/agents/openai.yaml": "f1bedb0c7f92dfb40ed0b4923403edcc5a8f7341dbd4d26a809aa098c84ea8a0",
     "skills/paraview-pipeline/scripts/capture_current_view.py": (
@@ -55,7 +55,7 @@ PACKAGE_MANIFEST = {
         "0112519f8ae97c521928d62ac03f99e81eaddedb24db9b39c68292f280d325ad"
     ),
     "skills/paraview-pipeline/scripts/get_adapter_info.py": (
-        "a12c251648ae46253daf40e967abe248e541323da7201c15ebb0acccbe351416"
+        "cedf8e7a1382223b6856f2ce5ceaf0ed35be3e07f711ca40a5a40d181f7436dd"
     ),
     "skills/paraview-pipeline/scripts/inspect_pipeline.py": (
         "8405e7590d1396916fcadd3b409f1415abfe2ee7f9d37dfc38794625b90fdede"

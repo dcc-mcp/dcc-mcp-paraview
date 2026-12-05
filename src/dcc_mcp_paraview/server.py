@@ -90,7 +90,7 @@ def main():
     stopped = threading.Event()
     signal.signal(signal.SIGINT, lambda *_: stopped.set())
     signal.signal(signal.SIGTERM, lambda *_: stopped.set())
-    with capture_bootstrap_errors("paraview", adapter_version=__version__, min_core_version="0.20.41"):
+    with capture_bootstrap_errors("paraview", adapter_version=__version__, min_core_version="0.22.2"):
         server = ParaViewMcpServer(port=args.port, workspace=args.workspace, executable=args.pvpython)
         try:
             server.start()

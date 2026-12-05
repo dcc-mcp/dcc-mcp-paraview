@@ -5,7 +5,7 @@ from importlib.metadata import PackageNotFoundError, version
 
 from .contracts import OperationError
 
-CORE_VERSION = "0.20.41"
+CORE_VERSION = "0.22.2"
 HOST_VERSIONS = ("5.13.2",)
 
 
