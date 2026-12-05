@@ -5,7 +5,7 @@ def main():
     return skill_success(
         "ParaView adapter capabilities",
         adapter_version="0.1.0",
-        qualified_core_version="0.20.41",
+        qualified_core_version="0.22.2",
         runtime_status="upgrade_candidate",
         native_qualified=False,
         historical_native_core_version="0.20.39",

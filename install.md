@@ -22,7 +22,7 @@ mkdir -p artifacts
 .venv/bin/dcc-mcp-paraview --workspace "$PWD/artifacts" --pvpython /path/to/pvpython
 ```
 
-Core and server 0.20.41 are the exact candidate dependency pins; the adapter rejects mismatches. This upgrade requires fresh Linux native and MCP transport acceptance. Core/server 0.20.39 evidence remains historical. The official CLI 0.20.41 can be installed into the separate operator environment when needed; it is not an adapter dependency. A workspace must exist before startup. The printed endpoint is a readiness claim only after the child handshake and Core listener have started. `--port 0` preserves OS assignment. Use a dedicated writable environment and test artifact directory. Tests isolate Core registry/config/data/cache state and set DCC_MCP_DISABLE_DEFAULT_SKILL_PATHS=1; avoid changing global environment or user directories.
+Core and server 0.22.2 are the exact candidate dependency pins; the adapter rejects mismatches. This upgrade requires fresh Linux native and MCP transport acceptance. Core/server 0.20.39 evidence remains historical. The official CLI 0.20.41 can be installed into the separate operator environment when needed; it is not an adapter dependency. A workspace must exist before startup. The printed endpoint is a readiness claim only after the child handshake and Core listener have started. `--port 0` preserves OS assignment. Use a dedicated writable environment and test artifact directory. Tests isolate Core registry/config/data/cache state and set DCC_MCP_DISABLE_DEFAULT_SKILL_PATHS=1; avoid changing global environment or user directories.
 
 ## Verify and status
 

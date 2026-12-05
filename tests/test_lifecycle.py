@@ -17,7 +17,7 @@ from dcc_mcp_paraview.server import ParaViewMcpServer
 def test_core_version_gate_precedes_host_admission(tmp_path, monkeypatch, old_distribution):
     monkeypatch.setattr(compatibility, "sys", SimpleNamespace(platform="linux"))
     monkeypatch.setattr(
-        compatibility, "version", lambda distribution: "0.20.39" if distribution == old_distribution else "0.20.41"
+        compatibility, "version", lambda distribution: "0.20.41" if distribution == old_distribution else "0.22.2"
     )
     calls = []
 
