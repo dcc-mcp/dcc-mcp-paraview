@@ -37,23 +37,21 @@ mkdir -p artifacts
 .venv/bin/dcc-mcp-paraview --workspace "$PWD/artifacts" --pvpython /path/to/pvpython
 ```
 
-Leave that terminal running; stopping the adapter terminates the process and removes its `mcp_url` endpoint and registry entry. Open a second terminal to inspect and control the running instance with the official CLI:
+Leave that terminal running; stopping the adapter terminates the process and removes its `mcp_url` endpoint. This launch path does not write a registry entry, so `dccmcp list` and `dccmcp search` will not show it. Open a second terminal and connect directly with the official CLI using the `mcp_url` printed at startup:
 
 ```sh
 dccmcp doctor
-dccmcp list
-dccmcp search --dcc-type paraview --query "inspect pipeline"
+dccmcp mcp initialize --url <mcp_url>
+dccmcp mcp tools list --url <mcp_url>
 ```
 
-Use `dccmcp mcp initialize --url <mcp_url>` with the endpoint printed at
-startup for a direct client session; `dccmcp mcp` also exposes `tools list`
-and `tools call` for the same endpoint. The adapter-specific entry point above
+`dccmcp mcp` also exposes `tools call` for the same endpoint. The adapter-specific entry point above
 starts the owned `pvpython` process and is the supported host-side launch step
 until catalog installation lands. `pip install .` and the manual runbook in
 [install.md](install.md) remain host-side repair and qualification paths, not
 the standard CLI installation flow.
 
-The process prints its direct loopback `mcp_url` and registry `instance_id`. The default port is ephemeral; use `--port` or `DCC_MCP_PARAVIEW_PORT` when a fixed direct endpoint is needed. `DCC_MCP_PARAVIEW_EXECUTABLE` also selects `pvpython`. Ctrl+C shuts down the endpoint, registry entry, pump and owned host process group. Startup enforces the candidate Core/server 0.20.41 pins and ParaView 5.13.2 host gate. The Linux-only product gate is unchanged. Native pipeline, real HTTP lifecycle/cancellation and display-backed render acceptance must be repeated on this runtime before qualification. See [the upgrade record](docs/RUNTIME_UPGRADE_0_20_41.md).
+The process prints its direct loopback `mcp_url`. The default port is ephemeral; use `--port` or `DCC_MCP_PARAVIEW_PORT` when a fixed direct endpoint is needed. `DCC_MCP_PARAVIEW_EXECUTABLE` also selects `pvpython`. Ctrl+C shuts down the endpoint, pump and owned host process group. Startup enforces the candidate Core/server 0.20.41 pins and ParaView 5.13.2 host gate. The Linux-only product gate is unchanged. Native pipeline, real HTTP lifecycle/cancellation and display-backed render acceptance must be repeated on this runtime before qualification. See [the upgrade record](docs/RUNTIME_UPGRADE_0_20_41.md).
 
 The adapter defaults Core's gateway port to zero, so it does not elect a gateway or open a LAN listener. A studio can explicitly configure Core gateway options through the Python server constructor after reviewing deployment policy.
 
